@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: order-management-system
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/order_management}
+    username: ${DB_USERNAME:oms_user}
+    password: ${DB_PASSWORD:oms_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  jackson:
+    time-zone: Asia/Seoul
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    org.hibernate.SQL: debug
